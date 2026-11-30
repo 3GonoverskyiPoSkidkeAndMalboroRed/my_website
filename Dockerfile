@@ -8,7 +8,9 @@ RUN npm ci
 COPY astro.config.mjs tsconfig.json ./
 COPY src ./src
 COPY public ./public
-RUN npm run build
+
+# Allow Wasm SIMD codegen on older x86 CPUs that support SSSE3 but not SSE4.1.
+RUN node --wasm-simd-ssse3-codegen node_modules/astro/bin/astro.mjs build
 
 FROM caddy:2-alpine
 
