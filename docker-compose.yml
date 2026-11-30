@@ -7,7 +7,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 15M
+          memory: 25M
           cpus: '0.50'
     ports:
       - "80:80"
@@ -23,7 +23,7 @@ services:
     deploy:
       resources:
         limits:
-          memory: 100M
+          memory: 400M
           cpus: '0.50'
     command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
     ports:
