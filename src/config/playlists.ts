@@ -14,7 +14,7 @@ export const playlists: SpotifyPlaylist[] = [
   },
   {
     title: "Stab The Voice - Snow Strippers",
-    description: "Embrace Western",
+    description: "Embrace Western Сivilization #ONZE",
     url: "https://open.spotify.com/track/1kQbwHWgUJcrL8qV9ZVLzP?si=ea6938c7259349fe",
   },
   {
