@@ -1,5 +1,6 @@
 services:
   caddy:
+    image: my-website:prod
     profiles: [prod]
     build: .
     restart: unless-stopped
