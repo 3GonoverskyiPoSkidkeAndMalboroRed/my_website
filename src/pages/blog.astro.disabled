@@ -5,12 +5,9 @@ import PageIntro from "../components/PageIntro.astro";
 
 <BaseLayout
   title="Блог"
-  description="Заметки о беге, личных проектах и полезных находках."
 >
   <PageIntro
-    eyebrow="Заметки"
     title="Блог"
-    description="Короткие тексты о тренировках, сайтах, музыке и том, что оказалось полезным."
   />
 
   <section class="py-10" aria-label="Список записей">

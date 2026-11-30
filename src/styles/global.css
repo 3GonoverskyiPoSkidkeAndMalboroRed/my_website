@@ -9,6 +9,12 @@
   --color-fcs-green: #b6d250;
   --color-fcs-red-lighter: #a52a2a;
   --color-fcs-red-lightest: #ffe4e1;
+  --color-fcs-blue: #0057d9;
+
+  --color-spotify: #1db954;
+  --color-spotify-light: #1ed760;
+  --color-spotify-dark: #169c46;
+  --color-spotify-soft: #eaf8ef;
 
   --color-base-50: #fafafa;
   --color-base-200: #e5e5e5;
@@ -72,37 +78,36 @@
     @apply mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8;
   }
 
-  .button-primary {
-    @apply inline-flex min-h-11 items-center justify-center rounded bg-fcs-red px-6 py-2 text-center text-sm text-white shadow transition-colors duration-200 hover:bg-fcs-red-lighter active:scale-95;
-  }
-
-  .button-secondary {
-    @apply inline-flex min-h-11 items-center justify-center rounded bg-btn-light px-6 py-2 text-center text-sm text-btn-light-text shadow transition-colors duration-200 hover:bg-btn-light-hover active:scale-95;
-  }
-
   .surface-card {
     @apply rounded-md border border-base-200 bg-white p-6 shadow-sm;
   }
 }
 
-.ascii-frame {
+.home-ascii {
   container-type: inline-size;
-  display: grid;
-  aspect-ratio: 1;
-  place-items: center;
-  overflow: hidden;
-  background: #fff;
+  width: min(100%, 64rem);
 }
 
-.ascii-art {
-  margin: 0;
-  color: var(--color-fcs-red);
+.home-ascii pre {
+  margin: 0 auto;
+  color: var(--color-fcs-blue);
   font-family: var(--font-mono);
   font-size: clamp(
     2px,
-    min(calc((100cqi - 32px) / 64), calc((100cqi - 32px) / 55)),
-    13px
+    min(calc((100cqi - 32px) / 64), calc((100svh - 220px) / 55)),
+    18px
   );
+  font-weight: 700;
   line-height: 1;
   white-space: pre;
+}
+
+.spotify-library > summary::-webkit-details-marker,
+.spotify-playlist > summary::-webkit-details-marker {
+  display: none;
+}
+
+.spotify-library[open] > summary .spotify-chevron,
+.spotify-playlist[open] > summary .spotify-chevron {
+  transform: rotate(180deg);
 }

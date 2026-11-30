@@ -5,11 +5,10 @@ interface Props {
   eyebrow?: string;
 }
 
-const { title, description, eyebrow } = Astro.props;
+const { title, description} = Astro.props;
 ---
 
 <section class="border-b border-base-200 pb-8">
-  {eyebrow && <p class="mb-2 text-sm italic text-fcs-red">{eyebrow}</p>}
   <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">{title}</h1>
   <p class="mt-4 max-w-2xl text-lg text-base-800/75">{description}</p>
 </section>

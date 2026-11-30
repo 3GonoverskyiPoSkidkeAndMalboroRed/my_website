@@ -1,56 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import SpotifyPlaylist from "../components/SpotifyPlaylist.astro";
-import { playlists } from "../config/playlists";
 import asciiArt from "../assets/running-man.txt?raw";
 ---
 
 <BaseLayout title="fuck-society.online">
-  <section class="grid grid-cols-1 items-center gap-6 lg:grid-cols-6">
-    <div class="lg:col-span-2">
-      <div class="ascii-frame rounded-md border border-base-200 shadow-md">
-        <pre class="ascii-art" role="img" aria-label="Текстовый рисунок бегущего человека">{asciiArt}</pre>
-      </div>
-    </div>
+  <section class="flex min-h-[calc(100lvh-9rem)] flex-col items-center justify-center py-4">
+    <h1 class="mb-5 text-center text-3xl font-bold leading-tight sm:text-4xl">
+      Me rn<br/>
+      <span class="font-normal italic">(larping RUNNERS CLUB)</span>
+    </h1>
 
-    <div class="lg:col-span-4">
-      <p class="mb-3 text-center text-sm italic text-fcs-red lg:text-left">Личная страница</p>
-      <h1 class="text-center text-3xl font-bold leading-tight sm:text-4xl lg:text-left lg:text-5xl">
-        Me rn <span class="font-normal italic">(larping RUNNERS CLUB)</span>
-      </h1>
-      <p class="mx-auto mt-5 max-w-xl text-center text-lg text-base-800/75 lg:mx-0 lg:text-left">
-        Заметки о беге, полезные находки, музыка для долгих дистанций и немного личного.
-      </p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-        <a href="/blog/" class="button-primary">Блог</a>
-        <a href="/libraries/" class="button-secondary">Библиотеки</a>
-        <a href="/contacts/" class="button-secondary">Контакты</a>
-      </div>
+    <div class="home-ascii">
+      <pre role="img" aria-label="Текстовый рисунок бегущего человека">{asciiArt}</pre>
     </div>
   </section>
 
-  <section class="mt-14 border-t border-base-200 pt-8" aria-labelledby="playlists-title">
-    <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h2 id="playlists-title" class="text-2xl font-bold">Плейлисты</h2>
-        <p class="mt-1 text-base-800/70">Музыка, которой делюсь через Spotify.</p>
-      </div>
-      <span class="w-fit rounded bg-fcs-green px-3 py-1 text-xs font-bold text-black">Spotify</span>
-    </div>
-
-    {
-      playlists.length > 0 ? (
-        <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          {playlists.map((playlist) => <SpotifyPlaylist playlist={playlist} />)}
-        </div>
-      ) : (
-        <div class="surface-card border-dashed text-center">
-          <h3 class="text-xl font-bold">Здесь появятся подборки</h3>
-          <p class="mx-auto mt-2 max-w-lg text-base-800/70">
-            Для бега, работы и вечерних прогулок. Плейлисты можно будет слушать прямо на сайте.
-          </p>
-        </div>
-      )
-    }
-  </section>
 </BaseLayout>

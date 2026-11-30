@@ -5,11 +5,21 @@ export interface SpotifyPlaylist {
   url: string;
 }
 
+// Публичные плейлисты для демонстрации. Замените их на свои.
 export const playlists: SpotifyPlaylist[] = [
-  // Добавьте свои плейлисты. Официальный embed работает без API-ключа.
-  // {
-  //   title: "RUNNERS CLUB",
-  //   description: "Музыка для длинных забегов.",
-  //   url: "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M",
-  // },
+  {
+    title: "To Forever - Moonbeam Remix",
+    description: "Откуда тут трахающиеся бегемоты",
+    url: "https://open.spotify.com/track/1PpKg6ab9MJQP1kGZtNMTH?si=e207583a90f04904",
+  },
+  {
+    title: "Stab The Voice - Snow Strippers",
+    description: "Embrace Western",
+    url: "https://open.spotify.com/track/1kQbwHWgUJcrL8qV9ZVLzP?si=ea6938c7259349fe",
+  },
+  {
+    title: "Skullcrush - SALEM",
+    description: "А ты разбила папину машину",
+    url: "https://open.spotify.com/track/4WiRI2Xp9Fq7zjM1buFC3k?si=6626ef5ae4904a7a",
+  },
 ];

@@ -4,9 +4,10 @@ import { getSpotifyPlaylistId } from "../utils/spotify";
 
 interface Props {
   playlist: SpotifyPlaylist;
+  index: number;
 }
 
-const { playlist } = Astro.props;
+const { playlist, index } = Astro.props;
 const playlistId = getSpotifyPlaylistId(playlist.url);
 const embedUrl = playlistId
   ? `https://open.spotify.com/embed/playlist/${playlistId}?utm_source=generator&theme=0`
@@ -15,31 +16,43 @@ const embedUrl = playlistId
 
 {
   embedUrl && (
-    <article class="surface-card overflow-hidden p-0">
-      <div class="border-b border-base-200 p-5">
-        <h3 class="text-xl font-bold">{playlist.title}</h3>
-        {playlist.description && <p class="mt-1 text-sm text-base-800/70">{playlist.description}</p>}
-      </div>
-      <iframe
-        src={embedUrl}
-        title={`Spotify — ${playlist.title}`}
-        width="100%"
-        height="352"
-        loading="lazy"
-        frameborder="0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        allowfullscreen
-      />
-      <div class="border-t border-base-200 px-5 py-3 text-sm">
-        <a
-          href={`https://open.spotify.com/playlist/${playlistId}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-bold text-fcs-red underline underline-offset-4 hover:text-fcs-red-lighter"
+    <details class="spotify-playlist group/playlist" data-spotify-playlist>
+      <summary class="flex cursor-pointer list-none items-center gap-3 py-3 focus-visible:outline-fcs-red">
+        <span class="font-mono text-xs text-base-800/50">{String(index + 1).padStart(2, "0")}</span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-lg font-bold text-fcs-red underline underline-offset-4 hover:text-fcs-red-lighter">
+            {playlist.title}
+          </span>
+          {playlist.description && (
+            <span class="mt-0.5 block text-sm text-base-800/65">{playlist.description}</span>
+          )}
+        </span>
+        <svg
+          class="spotify-chevron h-4 w-4 shrink-0 text-fcs-red transition-transform"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          Открыть в Spotify
-        </a>
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </summary>
+
+      <div class="border-t border-base-200 bg-white p-3">
+        <iframe
+          data-src={embedUrl}
+          title={`Spotify — ${playlist.title}`}
+          width="100%"
+          height="352"
+          loading="lazy"
+          frameborder="0"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          allowfullscreen
+        />
       </div>
-    </article>
+    </details>
   )
 }
