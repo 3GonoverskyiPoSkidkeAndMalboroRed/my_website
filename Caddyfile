@@ -1,0 +1,4 @@
+fuck-society.online {
+	root * /srv
+	file_server
+}
