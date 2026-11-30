@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+
+const collections = [
+  {
+    title: "Книги",
+    description: "Прочитанное и то, что стоит открыть.",
+    marker: "01",
+  },
+  {
+    title: "Инструменты",
+    description: "Сервисы и программы, которыми пользуюсь сам.",
+    marker: "02",
+  },
+  {
+    title: "Полезные ссылки",
+    description: "Материалы, к которым хочется возвращаться.",
+    marker: "03",
+  },
+];
+---
+
+<BaseLayout
+  title="Библиотеки"
+  description="Личная подборка книг, инструментов и полезных ссылок."
+>
+  <PageIntro
+    eyebrow="Подборки"
+    title="Библиотеки"
+    description="Всё, что хочется сохранить, систематизировать и иногда рекомендовать другим."
+  />
+
+  <section class="grid grid-cols-1 gap-6 py-10 md:grid-cols-3" aria-label="Разделы библиотек">
+    {
+      collections.map((collection) => (
+        <article class="surface-card flex min-h-52 flex-col">
+          <span class="text-sm italic text-fcs-red">{collection.marker}</span>
+          <h2 class="mt-6 text-2xl font-bold">{collection.title}</h2>
+          <p class="mt-3 text-base-800/70">{collection.description}</p>
+          <p class="mt-auto pt-6 text-sm italic text-base-800/50">Скоро наполним</p>
+        </article>
+      ))
+    }
+  </section>
+</BaseLayout>

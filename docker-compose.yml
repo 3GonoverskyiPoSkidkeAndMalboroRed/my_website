@@ -11,15 +11,20 @@ services:
       - caddy_data:/data
       - caddy_config:/config
 
-  caddy-dev:
+  web:
     profiles: [dev]
-    image: caddy:2-alpine
+    image: node:22.23.4-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
     ports:
-      - "127.0.0.1:8088:80"
+      - "127.0.0.1:8088:4321"
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
     volumes:
-      - .:/srv:ro
-      - ./Caddyfile.dev:/etc/caddy/Caddyfile:ro
+      - .:/app
+      - node_modules:/app/node_modules
 
 volumes:
   caddy_data:
   caddy_config:
+  node_modules:

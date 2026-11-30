@@ -1,0 +1,17 @@
+{
+  "name": "fuck-society.online",
+  "short_name": "fuck-society",
+  "icons": [
+    {
+      "src": "/assets/4416842.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#800000",
+  "background_color": "#800000",
+  "display": "standalone",
+  "start_url": "/",
+  "lang": "ru"
+}

@@ -1,0 +1,11 @@
+---
+import { siteConfig } from "../config/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-12 border-t border-base-200">
+  <div class="site-container flex flex-col gap-2 py-6 text-sm text-base-800/70 sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} {siteConfig.title}</p>
+    <p>Заметки, библиотеки и музыка.</p>
+  </div>
+</footer>

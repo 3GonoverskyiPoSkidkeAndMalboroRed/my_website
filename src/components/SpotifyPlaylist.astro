@@ -1,0 +1,45 @@
+---
+import type { SpotifyPlaylist } from "../config/playlists";
+import { getSpotifyPlaylistId } from "../utils/spotify";
+
+interface Props {
+  playlist: SpotifyPlaylist;
+}
+
+const { playlist } = Astro.props;
+const playlistId = getSpotifyPlaylistId(playlist.url);
+const embedUrl = playlistId
+  ? `https://open.spotify.com/embed/playlist/${playlistId}?utm_source=generator&theme=0`
+  : null;
+---
+
+{
+  embedUrl && (
+    <article class="surface-card overflow-hidden p-0">
+      <div class="border-b border-base-200 p-5">
+        <h3 class="text-xl font-bold">{playlist.title}</h3>
+        {playlist.description && <p class="mt-1 text-sm text-base-800/70">{playlist.description}</p>}
+      </div>
+      <iframe
+        src={embedUrl}
+        title={`Spotify — ${playlist.title}`}
+        width="100%"
+        height="352"
+        loading="lazy"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        allowfullscreen
+      />
+      <div class="border-t border-base-200 px-5 py-3 text-sm">
+        <a
+          href={`https://open.spotify.com/playlist/${playlistId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-bold text-fcs-red underline underline-offset-4 hover:text-fcs-red-lighter"
+        >
+          Открыть в Spotify
+        </a>
+      </div>
+    </article>
+  )
+}

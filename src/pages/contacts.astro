@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+import { siteConfig } from "../config/site";
+---
+
+<BaseLayout
+  title="Контакты"
+  description="Связаться со мной, обсудить идею или просто сказать привет."
+>
+  <PageIntro
+    eyebrow="На связи"
+    title="Контакты"
+    description="Для вопросов, совместных проектов и хороших разговоров."
+  />
+
+  <section class="grid grid-cols-1 gap-6 py-10 md:grid-cols-2">
+    <article class="surface-card">
+      <h2 class="text-2xl font-bold">Почта</h2>
+      <p class="mt-3 text-base-800/70">Самый простой способ написать.</p>
+      <a
+        href={`mailto:${siteConfig.email}`}
+        class="mt-6 inline-block break-all text-lg font-bold text-fcs-red underline underline-offset-4 hover:text-fcs-red-lighter"
+      >
+        {siteConfig.email}
+      </a>
+    </article>
+
+    <article class="surface-card">
+      <h2 class="text-2xl font-bold">Соцсети</h2>
+      {
+        siteConfig.socials.length > 0 ? (
+          <ul class="mt-4 space-y-3">
+            {siteConfig.socials.map((social) => (
+              <li>
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-lg text-fcs-red underline underline-offset-4 hover:text-fcs-red-lighter"
+                >
+                  {social.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="mt-3 text-base-800/70">Ссылки на профили появятся здесь.</p>
+        )
+      }
+    </article>
+  </section>
+</BaseLayout>

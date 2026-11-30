@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageIntro from "../components/PageIntro.astro";
+---
+
+<BaseLayout
+  title="Блог"
+  description="Заметки о беге, личных проектах и полезных находках."
+>
+  <PageIntro
+    eyebrow="Заметки"
+    title="Блог"
+    description="Короткие тексты о тренировках, сайтах, музыке и том, что оказалось полезным."
+  />
+
+  <section class="py-10" aria-label="Список записей">
+    <div class="surface-card border-dashed text-center">
+      <p class="text-sm italic text-fcs-red">Пока тихо</p>
+      <h2 class="mt-2 text-2xl font-bold">Первая заметка уже в подготовке</h2>
+      <p class="mx-auto mt-3 max-w-xl text-base-800/70">
+        Здесь будут появляться новые записи. Планирую делиться опытом, а не писать ради галочки.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
