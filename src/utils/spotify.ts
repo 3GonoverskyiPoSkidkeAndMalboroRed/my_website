@@ -1,28 +1,43 @@
-export function getSpotifyPlaylistId(value: string): string | null {
+export type SpotifyMediaType = "playlist" | "track";
+
+export interface SpotifyEmbed {
+  type: SpotifyMediaType;
+  id: string;
+}
+
+const spotifyIdPattern = /^[A-Za-z0-9]{22}$/;
+
+export function getSpotifyEmbed(value: string): SpotifyEmbed | null {
   const input = value.trim();
 
-  if (/^[A-Za-z0-9]{22}$/.test(input)) {
-    return input;
+  // A bare ID keeps the original playlist-only behaviour.
+  if (spotifyIdPattern.test(input)) {
+    return { type: "playlist", id: input };
   }
 
-  if (input.startsWith("spotify:playlist:")) {
-    const id = input.slice("spotify:playlist:".length);
-    return /^[A-Za-z0-9]{22}$/.test(id) ? id : null;
+  const uriMatch = input.match(/^spotify:(playlist|track):([A-Za-z0-9]{22})$/);
+  if (uriMatch) {
+    return { type: uriMatch[1] as SpotifyMediaType, id: uriMatch[2] };
   }
 
   try {
     const url = new URL(input);
-    const match = url.pathname.match(/(?:^|\/)playlist\/([A-Za-z0-9]{22})(?:\/|$)/);
+    const match = url.pathname.match(/(?:^|\/)(playlist|track)\/([A-Za-z0-9]{22})(?:\/|$)/);
 
     if (
       (url.hostname === "open.spotify.com" || url.hostname === "play.spotify.com") &&
       match
     ) {
-      return match[1];
+      return { type: match[1] as SpotifyMediaType, id: match[2] };
     }
   } catch {
     return null;
   }
 
   return null;
+}
+
+export function getSpotifyPlaylistId(value: string): string | null {
+  const embed = getSpotifyEmbed(value);
+  return embed?.type === "playlist" ? embed.id : null;
 }

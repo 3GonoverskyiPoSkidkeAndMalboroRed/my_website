@@ -1,6 +1,6 @@
 ---
 import type { SpotifyPlaylist } from "../config/playlists";
-import { getSpotifyPlaylistId } from "../utils/spotify";
+import { getSpotifyEmbed } from "../utils/spotify";
 
 interface Props {
   playlist: SpotifyPlaylist;
@@ -8,9 +8,9 @@ interface Props {
 }
 
 const { playlist, index } = Astro.props;
-const playlistId = getSpotifyPlaylistId(playlist.url);
-const embedUrl = playlistId
-  ? `https://open.spotify.com/embed/playlist/${playlistId}?utm_source=generator&theme=0`
+const embed = getSpotifyEmbed(playlist.url);
+const embedUrl = embed
+  ? `https://open.spotify.com/embed/${embed.type}/${embed.id}?utm_source=generator&theme=0`
   : null;
 ---
 
@@ -46,7 +46,7 @@ const embedUrl = playlistId
           data-src={embedUrl}
           title={`Spotify — ${playlist.title}`}
           width="100%"
-          height="352"
+          height={embed?.type === "track" ? 152 : 352}
           loading="lazy"
           frameborder="0"
           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"

@@ -1,11 +1,11 @@
 export interface SpotifyPlaylist {
   title: string;
   description?: string;
-  /** Полная ссылка Spotify, spotify:playlist:ID или ID плейлиста. */
+  /** Полная ссылка Spotify, spotify:playlist:ID / spotify:track:ID или чистый ID плейлиста. */
   url: string;
 }
 
-// Публичные плейлисты для демонстрации. Замените их на свои.
+// Публичные треки для демонстрации. Замените их на свои треки или плейлисты.
 export const playlists: SpotifyPlaylist[] = [
   {
     title: "To Forever - Moonbeam Remix",
