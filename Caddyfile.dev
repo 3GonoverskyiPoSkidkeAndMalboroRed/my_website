@@ -1,0 +1,10 @@
+:80 {
+	root * /srv
+	@site path / /index.html
+	handle @site {
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}
