@@ -3,7 +3,7 @@ services:
     profiles: [prod]
     build: .
     restart: unless-stopped
-    mem_limit: 13m
+    mem_limit: 130m
     ports:
       - "80:80"
       - "443:443"
